@@ -1,24 +1,31 @@
 class Quiz:
-    def __init__(self,points):
+    def __init__(self, points=0):
         self.points = points
+        self.answered = 0
 
-    def game(self,question,A,B,C,D,correct):
-
+    def game(self, question, A, B, C, D, correct):
+        options = {"A": A, "B": B, "C": C, "D": D}
+        if correct not in options:
+            raise ValueError("The answer key must be one of A, B, C or D")
         print(question)
-        print(f"A-{A}")
-        print(f"B-{B}")
-        print(f"C-{C}")
-        print(f"D-{D}")
+        for letter, option in options.items():
+            print(f"{letter}. {option}")
 
-        self.answer = input("What's  your answer (A, B, C or D):\n").upper()
+        while True:
+            answer = input("Answer (A–D, or Q to quit): ").strip().upper()
+            if answer == "Q":
+                return False
+            if answer in options:
+                break
+            print("Please enter A, B, C, D or Q.")
 
-        if self.answer == correct:
-            print("You are awesome, you got it right!")
+        self.answered += 1
+        if answer == correct:
             self.points += 1
-            print("Points:",self.points)
+            print("Correct!")
         else:
-            print(f"It's incorrect, the right answer should be: {correct}")
+            print(f"Incorrect. Correct answer: {correct}. {options[correct]}")
+        return True
 
-    def update(self,question,A,B,C,D,correct):
-
-        self.game(question,A,B,C,D,correct)
+    def update(self, question, A, B, C, D, correct):
+        return self.game(question, A, B, C, D, correct)
