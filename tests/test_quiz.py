@@ -35,7 +35,7 @@ class QuizTests(unittest.TestCase):
 
     def test_eof_prints_partial_summary(self):
         with patch("builtins.input", side_effect=["C", EOFError]), redirect_stdout(io.StringIO()) as output:
-            main()
+            main([])
         self.assertIn("Score: 1/1 answered", output.getvalue())
 
     def test_question_bank_has_unique_prompts_and_valid_keys(self):
@@ -46,3 +46,4 @@ class QuizTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
